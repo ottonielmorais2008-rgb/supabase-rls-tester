@@ -1,0 +1,103 @@
+:root {
+  --bg: #07110d;
+  --panel: #0d1a15;
+  --line: #1f3a2f;
+  --text: #e8f3ee;
+  --muted: #8fa89d;
+  --accent: #3ecf8e;
+  --pass: #3ecf8e;
+  --pass-bg: #0f2a1f;
+  --fail: #ff6b5b;
+  --fail-bg: #2e1310;
+  --warn: #f0c14b;
+  color-scheme: dark;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 480px at 90% -10%, #0f2c20 0%, transparent 60%),
+    radial-gradient(700px 400px at 0% 0%, #0b1f17 0%, transparent 55%),
+    var(--bg);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, .evidence { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.muted { color: var(--muted); }
+.small { font-size: 0.82rem; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
+
+.hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 18px; }
+.eyebrow { margin: 0 0 6px; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { margin: 0 0 10px; font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -0.02em; }
+h2 { margin: 0 0 4px; font-size: 1.1rem; font-family: "JetBrains Mono", ui-monospace, monospace; }
+h3 { margin: 16px 0 8px; font-size: 0.95rem; }
+.lede { margin: 0; max-width: 70ch; color: var(--muted); line-height: 1.55; }
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: 0.55; cursor: progress; }
+button.primary { background: var(--accent); color: #04140d; border-color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+.legend { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin-bottom: 18px; background: #0a1611; }
+.legend p { margin: 4px 0; }
+.pill { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; padding: 1px 6px; border-radius: 6px; }
+.pill.pass { background: var(--pass-bg); color: var(--pass); }
+.pill.fail { background: var(--fail-bg); color: var(--fail); }
+
+.panels { display: grid; gap: 18px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.panel-head p { margin: 0; }
+.badge { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid; }
+.badge.ok { color: var(--pass); border-color: var(--pass); }
+.badge.bad { color: var(--fail); border-color: var(--fail); }
+
+.matrix-wrap { overflow-x: auto; }
+.matrix { width: 100%; border-collapse: separate; border-spacing: 6px; min-width: 720px; }
+.matrix th { text-align: left; font-weight: 500; font-size: 0.85rem; color: var(--muted); padding: 4px 6px; }
+.matrix tbody th { color: var(--text); white-space: nowrap; }
+.cell { border-radius: 10px; padding: 8px 10px; vertical-align: top; font-size: 0.8rem; }
+.cell span { display: block; }
+.cell .status { font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 0.85rem; margin-bottom: 2px; }
+.cell .evidence { color: var(--muted); font-size: 0.72rem; margin-top: 3px; }
+.cell.pass { background: var(--pass-bg); }
+.cell.pass .status { color: var(--pass); }
+.cell.fail { background: var(--fail-bg); }
+.cell.fail .status { color: var(--fail); }
+.cell.error { background: #2a2410; }
+.cell.error .status { color: var(--warn); }
+
+.sql { margin-top: 12px; }
+.sql summary { cursor: pointer; color: var(--muted); font-size: 0.88rem; }
+pre { background: #050c09; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 0.78rem; line-height: 1.5; white-space: pre; }
+
+.explain { margin-top: 14px; }
+.explanation { border-top: 1px dashed var(--line); padding-top: 12px; }
+.explanation ul { padding-left: 18px; line-height: 1.5; }
+.explanation li { margin-bottom: 6px; }
+.source { color: var(--accent); font-size: 0.8rem; margin: 0 0 6px; }
+.error-text { color: var(--fail); }
+.notice.error { border: 1px solid var(--fail); border-radius: 12px; padding: 12px 16px; background: var(--fail-bg); }
+
+.foot { margin-top: 36px; }
+
+@media (max-width: 720px) {
+  .hero { flex-direction: column; }
+}
